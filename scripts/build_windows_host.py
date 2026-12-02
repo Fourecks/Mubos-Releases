@@ -61,6 +61,14 @@ def build():
     for channel in ("beta", "stable"):
         manifest_path = ROOT / "releases" / channel / "windows.json"
         metadata = json.loads(manifest_path.read_text(encoding="utf-8"))
+        # Keep the Windows updater's JSON endpoint available even before a
+        # release is published; otherwise installed EXE builds receive HTTP 404.
+        public_manifest = PUBLIC / "releases" / channel / "windows.json"
+        public_manifest.parent.mkdir(parents=True, exist_ok=True)
+        public_manifest.write_text(
+            json.dumps(metadata, ensure_ascii=False, indent=2) + "\\n",
+            encoding="utf-8",
+        )
         if not metadata.get("published"):
             continue
         source = metadata.get("source_url")
