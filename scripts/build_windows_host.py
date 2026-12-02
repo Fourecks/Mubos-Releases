@@ -71,6 +71,10 @@ def build():
         )
         if not metadata.get("published"):
             continue
+        # EXE updates are downloaded directly by Mubos from the immutable
+        # GitHub Release URL; do not treat the installer as an MSIX package.
+        if metadata.get("distribution") == "exe":
+            continue
         source = metadata.get("source_url")
         if not source:
             source = metadata.get("download_url", "")

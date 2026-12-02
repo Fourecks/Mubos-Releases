@@ -1,1 +1,14 @@
-{"schema": 1, "published": false, "channel": "stable", "platform": "windows"}
+{
+  "schema": 1,
+  "published": true,
+  "platform": "windows",
+  "channel": "stable",
+  "version": "1.0.0",
+  "build": 5,
+  "distribution": "exe",
+  "download_url": "https://github.com/Fourecks/Mubos-Releases/releases/download/v1.0.0-b5-stable/MubosSetup.exe",
+  "update_url": "https://github.com/Fourecks/Mubos-Releases/releases/download/v1.0.0-b5-stable/MubosSetup.exe",
+  "sha256": "700c6673b709af735a8663a2c2fd82b11ef5475a0cf283f1019be8b6bc6792f3",
+  "size": 24899873,
+  "notes": "Mubos 1.0.0 build 5. Corrige el bloqueo del botón de impresión de etiquetas; mejora la consulta de actualizaciones y la lectura de salida de dispositivos en Windows."
+}
