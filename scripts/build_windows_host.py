@@ -66,7 +66,7 @@ def build():
         public_manifest = PUBLIC / "releases" / channel / "windows.json"
         public_manifest.parent.mkdir(parents=True, exist_ok=True)
         public_manifest.write_text(
-            json.dumps(metadata, ensure_ascii=False, indent=2) + "\\n",
+            json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
         if not metadata.get("published"):
