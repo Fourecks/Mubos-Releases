@@ -89,6 +89,7 @@ def build():
         print(f"Prepared {channel} Mubos {identity['Version']} ({package.stat().st_size} bytes).")
     (PUBLIC / "_headers").write_text(
         "/*/*.json\n  Content-Type: application/json\n"
+        "/releases/*/*.json\n  Content-Type: application/json\n  Cache-Control: no-store\n"
         "/beta/*.appinstaller\n  Content-Type: application/appinstaller\n  Cache-Control: no-store\n"
         "/beta/*.msix\n  Content-Type: application/msix\n  Cache-Control: no-store\n"
         "/beta/*.cer\n  Content-Type: application/pkix-cert\n  Cache-Control: no-store\n"
